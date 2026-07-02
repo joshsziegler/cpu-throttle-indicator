@@ -1,0 +1,14 @@
+[Unit]
+Description=CPU thermal throttle tray indicator
+Documentation=file:%h/code/cpu-throttle-indicator/README.md
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/code/cpu-throttle-indicator/cpu-throttle-indicator
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target
